@@ -20,8 +20,28 @@ jobs:
           java-version: "21"
       - run: echo "$ANDROID_HOME/platform-tools" >> $GITHUB_PATH && echo "$ANDROID_HOME/cmdline-tools/latest/bin" >> $GITHUB_PATH && yes | sdkmanager --licenses > /dev/null || true
       - run: npm install && npm install --no-save @capacitor/core @capacitor/cli @capacitor/android
-      - run: mkdir -p www && ([ -f index.html ] && cp index.html www/index.html || echo "<h1>QALB</h1>" > www/index.html) && npx --yes @capacitor/cli add android && npx --yes @capacitor/cli sync android
-      - run: node -e "const fs = require('fs'); const p = 'android/app/build.gradle'; let s = fs.readFileSync(p, 'utf8'); const rule = \"\nconfigurations.all {\n    exclude group: 'org.jetbrains.kotlin', module: 'kotlin-stdlib-jdk7'\n    exclude group: 'org.jetbrains.kotlin', module: 'kotlin-stdlib-jdk8'\n}\n\"; if (!s.includes('kotlin-stdlib-jdk7')) { fs.writeFileSync(p, s + rule); }"
+      - run: |
+          mkdir -p www
+          if [ -f index.html ]; then cp index.html www/index.html; else echo "<h1>QALB</h1>" > www/index.html; fi
+          npx --yes @capacitor/cli add android
+          npx --yes @capacitor/cli sync android
+      - run: |
+          node << 'EOF'
+          const fs = require('fs');
+          const p = 'android/app/build.gradle';
+          let s = fs.readFileSync(p, 'utf8');
+          const rule = [
+            '',
+            'configurations.all {',
+            "    exclude group: 'org.jetbrains.kotlin', module: 'kotlin-stdlib-jdk7'",
+            "    exclude group: 'org.jetbrains.kotlin', module: 'kotlin-stdlib-jdk8'",
+            '}',
+            ''
+          ].join('\n');
+          if (!s.includes('kotlin-stdlib-jdk7')) {
+            fs.writeFileSync(p, s + rule);
+          }
+          EOF
       - run: cd android && chmod +x gradlew && ./gradlew assembleDebug --no-daemon
       - uses: actions/upload-artifact@v4
         with:
