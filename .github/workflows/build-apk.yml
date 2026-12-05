@@ -1,9 +1,8 @@
-
 name: Build QALB Android APK
 
 on:
   push:
-    branches: ["**"]
+    branches: [ "**" ]
   workflow_dispatch:
 
 jobs:
@@ -26,9 +25,7 @@ jobs:
           java-version: "17"
 
       - name: Set up Android SDK
-        uses: android-actions/setup-android@v4
-        with:
-          packages: 'platform-tools'
+        uses: android-actions/setup-android@v3
 
       - name: Install Capacitor dependencies
         run: npm install
