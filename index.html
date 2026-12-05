@@ -1,0 +1,2155 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>QALB — Premium AI Psixologik Yordam</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-primary: #0F0B1E;
+    --bg-secondary: #1A1440;
+    --gold: #C9A961;
+    --gold-soft: rgba(201, 169, 97, 0.22);
+    --gold-glow: rgba(201, 169, 97, 0.35);
+    --text-primary: #F5F0E6;
+    --text-secondary: #A9A3C2;
+    --mood-joy: #F4C95D;
+    --mood-peace: #6FCF97;
+    --mood-sad: #6C8EF5;
+    --mood-anger: #EB6F6F;
+    --glass-bg: rgba(26, 20, 64, 0.58);
+    --glass-border: rgba(245, 240, 230, 0.14);
+    --glass-highlight: rgba(255, 255, 255, 0.08);
+    --radius: 20px;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, .serif {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    letter-spacing: 0.01em;
+  }
+
+  .ambient-layer {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+    background: radial-gradient(circle at 20% 10%, rgba(74, 46, 138, 0.32), transparent 50%),
+                radial-gradient(circle at 85% 25%, rgba(201, 169, 97, 0.12), transparent 45%),
+                linear-gradient(175deg, var(--bg-primary) 0%, var(--bg-secondary) 60%, #120d2b 100%);
+  }
+
+  .orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(55px);
+    opacity: 0.45;
+    will-change: transform, opacity;
+  }
+
+  .orb-purple {
+    width: 240px;
+    height: 240px;
+    background: #5B37B7;
+    top: -60px;
+    left: -50px;
+    animation: driftPurple 14s ease-in-out infinite alternate;
+  }
+
+  .orb-gold {
+    width: 210px;
+    height: 210px;
+    background: rgba(201, 169, 97, 0.38);
+    bottom: 120px;
+    right: -60px;
+    animation: driftGold 16s ease-in-out infinite alternate;
+  }
+
+  @keyframes driftPurple {
+    0% { transform: translate(0, 0) scale(1); opacity: 0.35; }
+    100% { transform: translate(35px, 28px) scale(1.12); opacity: 0.55; }
+  }
+
+  @keyframes driftGold {
+    0% { transform: translate(0, 0) scale(0.95); opacity: 0.25; }
+    100% { transform: translate(-28px, -32px) scale(1.1); opacity: 0.45; }
+  }
+
+  .stars-top {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 170px;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .star {
+    position: absolute;
+    background: #F5F0E6;
+    border-radius: 50%;
+    opacity: 0.6;
+    animation: twinkle var(--dur, 4s) ease-in-out infinite;
+    will-change: opacity, transform;
+  }
+
+  @keyframes twinkle {
+    0%, 100% { opacity: 0.2; transform: scale(0.85); }
+    50% { opacity: 0.9; transform: scale(1.15); }
+  }
+
+  .app-shell {
+    position: relative;
+    z-index: 2;
+    max-width: 460px;
+    margin: 0 auto;
+    min-height: 100vh;
+    padding: 18px 16px 96px;
+  }
+
+  .glass-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid var(--glass-border);
+    box-shadow:
+      inset 0 1px 0 var(--glass-highlight),
+      0 14px 34px rgba(5, 3, 14, 0.55);
+    border-radius: var(--radius);
+    padding: 18px;
+    margin-bottom: 14px;
+    animation: cardRise 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  @keyframes cardRise {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .btn-gold {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, #D9BC77 0%, #C9A961 55%, #A88741 100%);
+    color: #140F26;
+    font-weight: 700;
+    border: none;
+    border-radius: 16px;
+    padding: 13px 18px;
+    font-size: 0.95rem;
+    cursor: pointer;
+    box-shadow: 0 6px 22px rgba(201, 169, 97, 0.32);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .btn-gold::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -120%;
+    width: 65%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.45), transparent);
+    transform: skewX(-22deg);
+    animation: sheenSweep 4.5s ease-in-out infinite;
+  }
+
+  @keyframes sheenSweep {
+    0%, 72% { left: -120%; }
+    100% { left: 160%; }
+  }
+
+  .btn-gold:active {
+    transform: scale(0.97);
+  }
+
+  .btn-ghost {
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--text-primary);
+    border: 1px solid rgba(245, 240, 230, 0.16);
+    border-radius: 14px;
+    padding: 10px 14px;
+    font-size: 0.86rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+
+  .btn-ghost:hover {
+    border-color: rgba(201, 169, 97, 0.5);
+    background: rgba(201, 169, 97, 0.08);
+  }
+
+  .btn-ghost:active {
+    transform: scale(0.97);
+  }
+
+  .top-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+    padding-top: 4px;
+  }
+
+  .brand-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.75rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 700;
+  }
+
+  .status-pill {
+    font-size: 0.74rem;
+    padding: 5px 10px;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(245,240,230,0.12);
+    color: var(--text-secondary);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .dot-online {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--mood-peace);
+  }
+
+  .dot-offline {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--mood-joy);
+  }
+
+  .greeting-title {
+    font-size: 2rem;
+    line-height: 1.15;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 6px;
+  }
+
+  .subtitle {
+    color: var(--text-secondary);
+    font-size: 0.88rem;
+    line-height: 1.45;
+  }
+
+  .mood-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-top: 12px;
+  }
+
+  .mood-btn {
+    background: rgba(15, 11, 30, 0.55);
+    border: 1.5px solid rgba(245, 240, 230, 0.12);
+    border-radius: 16px;
+    padding: 12px 14px;
+    color: var(--text-primary);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    text-align: left;
+  }
+
+  .mood-btn .mood-swatch {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .mood-btn.selected {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 2px rgba(201, 169, 97, 0.25), 0 0 22px rgba(201, 169, 97, 0.28);
+    background: rgba(201, 169, 97, 0.12);
+    transform: translateY(-1px);
+  }
+
+  .hero-ai-card {
+    background: linear-gradient(145deg, rgba(201, 169, 97, 0.18), rgba(26, 20, 64, 0.78));
+    border: 1px solid rgba(201, 169, 97, 0.42);
+  }
+
+  .breath-orb-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 16px 0 8px;
+    position: relative;
+  }
+
+  .breath-circle {
+    width: 118px;
+    height: 118px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, rgba(245, 224, 168, 0.42), rgba(201, 169, 97, 0.14) 65%, rgba(201, 169, 97, 0.04));
+    border: 1.5px solid rgba(201, 169, 97, 0.75);
+    box-shadow: 0 0 32px rgba(201, 169, 97, 0.28), inset 0 0 24px rgba(201, 169, 97, 0.18);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    transition: transform 1s ease-in-out, box-shadow 1s ease-in-out;
+    will-change: transform;
+  }
+
+  .breath-circle.inhale {
+    transform: scale(1.24);
+    box-shadow: 0 0 48px rgba(201, 169, 97, 0.48), inset 0 0 30px rgba(201, 169, 97, 0.28);
+  }
+
+  .breath-circle.hold {
+    transform: scale(1.24);
+    box-shadow: 0 0 42px rgba(111, 207, 151, 0.35);
+  }
+
+  .breath-circle.exhale {
+    transform: scale(0.92);
+    box-shadow: 0 0 20px rgba(108, 142, 245, 0.28);
+  }
+
+  .ripple-ring {
+    position: absolute;
+    width: 118px;
+    height: 118px;
+    border-radius: 50%;
+    border: 1px solid rgba(201, 169, 97, 0.35);
+    pointer-events: none;
+    opacity: 0;
+  }
+
+  .ripple-ring.active {
+    animation: rippleWave 4s ease-out infinite;
+  }
+
+  @keyframes rippleWave {
+    0% { transform: scale(1); opacity: 0.55; }
+    100% { transform: scale(1.75); opacity: 0; }
+  }
+
+  .progress-track {
+    width: 100%;
+    height: 9px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08);
+    overflow: hidden;
+    margin: 10px 0 12px;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #C9A961, #F4C95D);
+    border-radius: 999px;
+    transition: width 0.35s ease;
+  }
+
+  .task-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 14px;
+    background: rgba(15, 11, 30, 0.45);
+    border: 1px solid rgba(245, 240, 230, 0.09);
+    margin-bottom: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .task-item.done {
+    opacity: 0.72;
+    border-color: rgba(111, 207, 151, 0.35);
+  }
+
+  .task-check {
+    width: 20px;
+    height: 20px;
+    border-radius: 6px;
+    border: 1.5px solid var(--gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 0.75rem;
+    color: #140F26;
+    background: transparent;
+  }
+
+  .task-item.done .task-check {
+    background: var(--gold);
+  }
+
+  input, textarea, select {
+    width: 100%;
+    background: rgba(15, 11, 30, 0.65);
+    border: 1px solid rgba(245, 240, 230, 0.16);
+    border-radius: 14px;
+    padding: 12px 14px;
+    color: var(--text-primary);
+    font-family: inherit;
+    font-size: 0.9rem;
+    outline: none;
+    transition: border-color 0.2s ease;
+  }
+
+  input:focus, textarea:focus, select:focus {
+    border-color: var(--gold);
+  }
+
+  textarea {
+    resize: vertical;
+    min-height: 84px;
+  }
+
+  .chart-bars {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 8px;
+    align-items: end;
+    height: 128px;
+    padding: 14px 8px 6px;
+    background: rgba(15, 11, 30, 0.45);
+    border-radius: 16px;
+    border: 1px solid rgba(245, 240, 230, 0.08);
+    margin-top: 10px;
+  }
+
+  .bar-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    height: 100%;
+    justify-content: flex-end;
+    gap: 6px;
+  }
+
+  .bar-fill {
+    width: 100%;
+    max-width: 22px;
+    border-radius: 8px 8px 4px 4px;
+    min-height: 10px;
+    transition: height 0.4s ease;
+  }
+
+  .bar-day {
+    font-size: 0.7rem;
+    color: var(--text-secondary);
+  }
+
+  .chat-box {
+    max-height: 360px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 4px 2px 10px;
+    scroll-behavior: smooth;
+  }
+
+  .msg-user {
+    align-self: flex-end;
+    max-width: 84%;
+    background: linear-gradient(135deg, rgba(201, 169, 97, 0.28), rgba(201, 169, 97, 0.14));
+    border: 1px solid rgba(201, 169, 97, 0.55);
+    color: var(--text-primary);
+    padding: 11px 14px;
+    border-radius: 18px 18px 4px 18px;
+    font-size: 0.9rem;
+    line-height: 1.45;
+  }
+
+  .msg-ai {
+    align-self: flex-start;
+    max-width: 88%;
+    background: rgba(26, 20, 64, 0.78);
+    border: 1px solid rgba(245, 240, 230, 0.15);
+    color: var(--text-primary);
+    padding: 12px 14px;
+    border-radius: 18px 18px 18px 4px;
+    font-size: 0.9rem;
+    line-height: 1.5;
+  }
+
+  .msg-crisis {
+    align-self: stretch;
+    background: rgba(235, 111, 111, 0.14);
+    border: 1.5px solid rgba(235, 111, 111, 0.65);
+    border-radius: 18px;
+    padding: 14px;
+    color: var(--text-primary);
+    font-size: 0.88rem;
+    line-height: 1.5;
+  }
+
+  .exercise-embed-card {
+    margin-top: 10px;
+    padding: 12px;
+    border-radius: 14px;
+    background: rgba(201, 169, 97, 0.12);
+    border: 1px solid rgba(201, 169, 97, 0.42);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .quick-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 10px 0;
+  }
+
+  .chip-btn {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(245, 240, 230, 0.15);
+    color: var(--text-primary);
+    padding: 7px 12px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .chip-btn:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+  }
+
+  .dissolve-text {
+    transition: all 1.5s ease;
+  }
+
+  .dissolve-text.burning {
+    opacity: 0;
+    filter: blur(8px);
+    transform: translateY(-16px) scale(0.96);
+    color: #F4C95D;
+    text-shadow: 0 0 18px rgba(244, 201, 93, 0.9);
+  }
+
+  .spark-particle {
+    position: absolute;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #F4C95D;
+    pointer-events: none;
+    animation: sparkFly 1.2s ease-out forwards;
+  }
+
+  @keyframes sparkFly {
+    0% { opacity: 1; transform: translate(0, 0) scale(1); }
+    100% { opacity: 0; transform: translate(var(--dx, 20px), var(--dy, -45px)) scale(0.2); }
+  }
+
+  .sky-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 120;
+    background: radial-gradient(circle at 50% 30%, #1d1646 0%, #090614 85%);
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    text-align: center;
+  }
+
+  .sky-overlay.active {
+    display: flex;
+    animation: fadeIn 0.5s ease;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  .sky-phrase {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.75rem;
+    color: var(--text-primary);
+    max-width: 340px;
+    line-height: 1.35;
+    opacity: 0;
+    transition: opacity 1.1s ease;
+    z-index: 2;
+  }
+
+  .sky-phrase.visible {
+    opacity: 1;
+  }
+
+  .bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 460px;
+    background: rgba(15, 11, 30, 0.88);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-top: 1px solid rgba(245, 240, 230, 0.12);
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    padding: 8px 6px 12px;
+    z-index: 50;
+  }
+
+  .nav-btn {
+    background: transparent;
+    border: none;
+    color: var(--text-secondary);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    font-size: 0.68rem;
+    font-weight: 500;
+    cursor: pointer;
+    padding: 4px 2px;
+    transition: color 0.2s ease, transform 0.2s ease;
+  }
+
+  .nav-btn svg {
+    width: 20px;
+    height: 20px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 1.8;
+  }
+
+  .nav-btn.active {
+    color: var(--gold);
+    transform: translateY(-1px);
+  }
+
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(5, 3, 14, 0.78);
+    backdrop-filter: blur(8px);
+    z-index: 100;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+  }
+
+  .modal-backdrop.active {
+    display: flex;
+  }
+
+  .modal-card {
+    width: 100%;
+    max-width: 420px;
+    max-height: 84vh;
+    overflow-y: auto;
+  }
+
+  .entry-item {
+    padding: 12px;
+    border-radius: 14px;
+    background: rgba(15, 11, 30, 0.5);
+    border: 1px solid rgba(245, 240, 230, 0.1);
+    margin-bottom: 10px;
+  }
+
+  .muted {
+    color: var(--text-secondary);
+    font-size: 0.82rem;
+  }
+
+  .row-between {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .mt-8 { margin-top: 8px; }
+  .mt-12 { margin-top: 12px; }
+  .mb-8 { margin-bottom: 8px; }
+</style>
+</head>
+<body>
+<div class="ambient-layer">
+  <div class="orb orb-purple"></div>
+  <div class="orb orb-gold"></div>
+</div>
+<div class="stars-top" id="starsTop"></div>
+
+<div class="app-shell">
+  <div class="top-bar">
+    <div class="brand-badge">
+      <span>✦</span>
+      <span>QALB</span>
+    </div>
+    <div style="display:flex; gap:8px; align-items:center;">
+      <button class="chip-btn" style="border-color:rgba(235,111,111,0.5); color:#EB6F6F;" onclick="openCrisisModal()">103 / Yordam</button>
+      <div class="status-pill" id="netStatus">
+        <span class="dot-online" id="netDot"></span>
+        <span id="netLabel">Online</span>
+      </div>
+    </div>
+  </div>
+
+  <main id="viewContainer"></main>
+</div>
+
+<nav class="bottom-nav">
+  <button class="nav-btn active" data-tab="home" onclick="switchTab('home')">
+    <svg viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z"/></svg>
+    <span>Bosh sahifa</span>
+  </button>
+  <button class="nav-btn" data-tab="journal" onclick="switchTab('journal')">
+    <svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+    <span>Kundalik</span>
+  </button>
+  <button class="nav-btn" data-tab="ai" onclick="switchTab('ai')">
+    <svg viewBox="0 0 24 24"><path d="M12 3l1.8 4.2L18 9l-4.2 1.8L12 15l-1.8-4.2L6 9l4.2-1.8L12 3z"/><path d="M19 15l1 2.2L22 18l-2 .8L19 21l-1-2.2L16 18l2-.8L19 15z"/></svg>
+    <span>AI</span>
+  </button>
+  <button class="nav-btn" data-tab="calm" onclick="switchTab('calm')">
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><path d="M12 8v4l2.5 2.5"/></svg>
+    <span>Xotirjamlik</span>
+  </button>
+  <button class="nav-btn" data-tab="profile" onclick="switchTab('profile')">
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-3.3 3.6-6 8-6s8 2.7 8 6"/></svg>
+    <span>Kabinet</span>
+  </button>
+</nav>
+
+<div class="sky-overlay" id="skyOverlay">
+  <div id="skyStars" style="position:fixed; inset:0; pointer-events:none;"></div>
+  <div style="position:relative; z-index:2; margin-bottom:14px; color:var(--gold); font-size:0.82rem; letter-spacing:0.14em;">
+    YULDUZ OSMONGA TIKILISH • <span id="skyCountdown">60</span>s
+  </div>
+  <div class="sky-phrase" id="skyPhrase">Hozir hech narsani hal qilishingiz shart emas.</div>
+  <button class="btn-ghost" style="position:relative; z-index:2; margin-top:34px;" onclick="closeSkyRoom()">Sokinlikdan chiqish</button>
+</div>
+
+<div class="modal-backdrop" id="modalBackdrop" onclick="if(event.target===this) closeModal()">
+  <div class="glass-card modal-card" id="modalContent"></div>
+</div>
+
+<script>
+const STORAGE_KEY = "qalb_app_state_v1";
+
+const MOODS = {
+  joy: { label: "Quvonch", color: "#F4C95D", weight: 4, sky: "Quyoshli va yorug‘ osmon" },
+  peace: { label: "Tinchlik", color: "#6FCF97", weight: 3, sky: "Sokin oqshom shabadasi" },
+  sad: { label: "G‘amginlik", color: "#6C8EF5", weight: 2, sky: "Mayin yomg‘irli bulut" },
+  anger: { label: "Jahldorlik", color: "#EB6F6F", weight: 1, sky: "Tez esayotgan shamol" }
+};
+
+const defaultState = {
+  user: {
+    name: "Aziz",
+    email: "aziz@qalb.uz",
+    loggedIn: true
+  },
+  activeTab: "home",
+  todayMood: "peace",
+  tasks: [
+    { id: 1, title: "5 daqiqa sokin nafas olish", done: true },
+    { id: 2, title: "Bugungi kayfiyatni qayd etish", done: true },
+    { id: 3, title: "O‘zim bilan samimiy 10 daqiqa suhbat", done: true },
+    { id: 4, title: "Telefonsiz 20 daqiqa dam olish", done: true },
+    { id: 5, title: "Yaqin insonga iliq so‘z aytish", done: true },
+    { id: 6, title: "Yotishdan oldin fikrlarni bo‘shatish", done: false },
+    { id: 7, title: "1 ta kichik minnatdorchilik yozish", done: false },
+    { id: 8, title: "Ertaga 1 ta muhim ishni aniqlash", done: false }
+  ],
+  journalEntries: [
+    {
+      id: "j1",
+      date: "Kecha",
+      dayShort: "Pay",
+      mood: "peace",
+      text: "Ishlar ko‘p bo‘ldi, lekin kechqurun choy ichib biroz o‘zimga keldim.",
+      aiNote: "Charchoq ichida ham o‘zingizga kichik sokin vaqt ajrata olganingiz — kuchli muvozanat belgisi."
+    },
+    {
+      id: "j2",
+      date: "Bugun",
+      dayShort: "Jum",
+      mood: "joy",
+      text: "Rejamdagi ishlarning ko‘pi bitdi, ichimda yengillik bor.",
+      aiNote: "Bugun ichki yengillik his qilyapsiz. Shu holatning sababini eslab qo‘ying — u sizga tayanch bo‘ladi."
+    }
+  ],
+  sparks: [
+    { id: "s1", date: "Bugun", text: "Issiq choy va derazadan tushgan quyosh nuri" }
+  ],
+  letters: [
+    {
+      id: "l1",
+      trigger: "Kayfiyatim tushganda ochilsin",
+      created: "2 kun oldin",
+      body: "Sen ko‘p narsani ko‘tarding va baribir davom etding. Hozir biroz og‘ir bo‘lsa ham, bu vaqtinchalik."
+    }
+  ],
+  calmStats: {
+    totalSessions: 6,
+    totalMinutes: 28,
+    streakDays: 3,
+    dailyGoalMinutes: 5,
+    todayMinutes: 5,
+    soundEnabled: true
+  },
+  aiMemory: [
+    "Foydalanuvchi o‘zini anglash va xotirjamlikka intiladi",
+    "Qisqa, samimiy va bosimsiz suhbatni afzal ko‘radi"
+  ],
+  chatHistory: [
+    {
+      id: "m1",
+      sender: "ai",
+      text: "Assalomu alaykum, Aziz. Bugun ichki dunyoyingizda qanday shamollar esyapti? Xohlasangiz, bemalol gaplashing."
+    }
+  ],
+  settings: {
+    reminderTime: "21:30"
+  }
+};
+
+let state = loadState();
+let breathInterval = null;
+let skyTimer = null;
+let skyPhraseTimer = null;
+let audioCtx = null;
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return structuredClone(defaultState);
+    const parsed = JSON.parse(raw);
+    return {
+      ...structuredClone(defaultState),
+      ...parsed,
+      user: { ...defaultState.user, ...(parsed.user || {}) },
+      calmStats: { ...defaultState.calmStats, ...(parsed.calmStats || {}) },
+      settings: { ...defaultState.settings, ...(parsed.settings || {}) }
+    };
+  } catch (e) {
+    return structuredClone(defaultState);
+  }
+}
+
+function saveState() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  } catch (e) {}
+}
+
+function playSoftTone(freq = 432, duration = 0.6) {
+  if (!state.calmStats.soundEnabled) return;
+  try {
+    if (!audioCtx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (AC) audioCtx = new AC();
+    }
+    if (!audioCtx) return;
+    if (audioCtx.state === "suspended") audioCtx.resume();
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = "sine";
+    osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+    gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.04, audioCtx.currentTime + 0.15);
+    gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start();
+    osc.stop(audioCtx.currentTime + duration + 0.02);
+  } catch (e) {}
+}
+
+function initStars() {
+  const container = document.getElementById("starsTop");
+  container.innerHTML = "";
+  for (let i = 0; i < 24; i++) {
+    const s = document.createElement("div");
+    s.className = "star";
+    const size = (Math.random() * 2.2 + 1).toFixed(1);
+    s.style.width = size + "px";
+    s.style.height = size + "px";
+    s.style.left = (Math.random() * 100) + "%";
+    s.style.top = (Math.random() * 150) + "px";
+    s.style.setProperty("--dur", (Math.random() * 3.5 + 2.8).toFixed(1) + "s");
+    s.style.animationDelay = (Math.random() * 3).toFixed(1) + "s";
+    container.appendChild(s);
+  }
+}
+
+function updateNetBadge() {
+  const online = navigator.onLine;
+  document.getElementById("netDot").className = online ? "dot-online" : "dot-offline";
+  document.getElementById("netLabel").textContent = online ? "Online" : "Offline (Saqlanadi)";
+}
+
+function switchTab(tab) {
+  state.activeTab = tab;
+  saveState();
+  document.querySelectorAll(".nav-btn").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.tab === tab);
+  });
+  render();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function render() {
+  const container = document.getElementById("viewContainer");
+  if (!state.user.loggedIn) {
+    container.innerHTML = renderAuthView();
+    return;
+  }
+  switch (state.activeTab) {
+    case "home":
+      container.innerHTML = renderHomeView();
+      break;
+    case "journal":
+      container.innerHTML = renderJournalView();
+      break;
+    case "ai":
+      container.innerHTML = renderAIView();
+      const box = document.getElementById("chatBox");
+      if (box) box.scrollTop = box.scrollHeight;
+      break;
+    case "calm":
+      container.innerHTML = renderCalmView();
+      break;
+    case "profile":
+      container.innerHTML = renderProfileView();
+      break;
+    default:
+      container.innerHTML = renderHomeView();
+  }
+}
+
+function renderAuthView() {
+  return `
+    <div class="glass-card">
+      <div class="brand-badge mb-8">✦ QALBGA KIRISH</div>
+      <h1 class="greeting-title">O‘zingiz bilan sokin uchrashuv</h1>
+      <p class="subtitle">Ismingiz, elektron pochtangiz va parolingiz orqali shaxsiy makoningizni yarating.</p>
+
+      <div class="mt-12">
+        <label class="muted">Ismingiz</label>
+        <input id="authName" type="text" value="${escapeAttr(state.user.name)}" placeholder="Masalan: Madina" class="mt-8" />
+      </div>
+      <div class="mt-12">
+        <label class="muted">Elektron pochta</label>
+        <input id="authEmail" type="email" value="${escapeAttr(state.user.email)}" placeholder="name@example.com" class="mt-8" />
+      </div>
+      <div class="mt-12">
+        <label class="muted">Parol</label>
+        <input id="authPass" type="password" value="••••••••" placeholder="Kamida 6 belgi" class="mt-8" />
+      </div>
+      <button class="btn-gold mt-12" style="width:100%;" onclick="handleLogin()">Qalbga kirish</button>
+    </div>
+  `;
+}
+
+function handleLogin() {
+  const nameInput = document.getElementById("authName").value.trim();
+  const emailInput = document.getElementById("authEmail").value.trim();
+  state.user.name = nameInput || "Do‘stim";
+  state.user.email = emailInput || "foydalanuvchi@qalb.uz";
+  state.user.loggedIn = true;
+  if (state.chatHistory.length > 0 && state.chatHistory[0].sender === "ai") {
+    state.chatHistory[0].text = `Assalomu alaykum, ${state.user.name}. Bugun ichki dunyoyingizda qanday shamollar esyapti? Xohlasangiz, bemalol gaplashing.`;
+  }
+  saveState();
+  render();
+}
+
+function renderHomeView() {
+  const doneCount = state.tasks.filter(t => t.done).length;
+  const totalCount = state.tasks.length || 1;
+  const pct = Math.round((doneCount / totalCount) * 100);
+
+  return `
+    <div class="glass-card">
+      <h1 class="greeting-title">Assalomu alaykum, ${escapeHtml(state.user.name)}</h1>
+      <p class="subtitle">Bugun o‘zingizni qanday his qilyapsiz? Tanlagan holatingiz oltin nur bilan belgilanadi.</p>
+
+      <div class="mood-grid">
+        ${Object.entries(MOODS).map(([key, m]) => `
+          <button class="mood-btn ${state.todayMood === key ? "selected" : ""}" onclick="selectMood('${key}')">
+            <span class="mood-swatch" style="background:${m.color}; box-shadow: 0 0 10px ${m.color};"></span>
+            <div>
+              <div style="font-size:0.88rem; font-weight:600;">${m.label}</div>
+              <div class="muted" style="font-size:0.7rem;">${m.sky}</div>
+            </div>
+          </button>
+        `).join("")}
+      </div>
+    </div>
+
+    <div class="glass-card hero-ai-card">
+      <div class="brand-badge mb-8">✦ QALB BILAN SUHBAT</div>
+      <h2 style="font-size:1.55rem; margin-bottom:6px;">Sizni eshitadigan sokin suhbatdosh</h2>
+      <p class="subtitle">Ichki kechinmalaringiz, ikkilanish yoki munosabatlar haqida samimiy va bosimsiz gaplashing.</p>
+      <div class="row-between mt-12">
+        <button class="btn-gold" onclick="switchTab('ai')">Suhbatni boshlash</button>
+        <button class="btn-ghost" onclick="switchTab('calm')">Mashqlar</button>
+      </div>
+    </div>
+
+    <div class="glass-card">
+      <div class="row-between">
+        <div>
+          <h3 style="font-size:1.35rem;">Nafas maromi</h3>
+          <p class="muted">Tinchlanish uchun oltin doira</p>
+        </div>
+        <button class="btn-ghost" onclick="switchTab('calm')">Barcha mashqlar</button>
+      </div>
+
+      <div class="breath-orb-wrap">
+        <div class="ripple-ring ${breathInterval ? "active" : ""}" id="homeRipple"></div>
+        <div class="breath-circle ${breathInterval ? "inhale" : ""}" id="homeBreathCircle" onclick="toggleQuickBreath()">
+          <span style="font-size:0.84rem; font-weight:600; color:var(--gold);" id="homeBreathLabel">${breathInterval ? "Nafas oling" : "Bosing"}</span>
+          <span class="muted" style="font-size:0.7rem; margin-top:2px;">4-7-8 usul</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="glass-card" id="releaseStoneCard" style="position:relative; overflow:hidden;">
+      <div class="row-between mb-8">
+        <h3 style="font-size:1.35rem;">Toshni bo‘shatish</h3>
+        <span class="muted">Oltin uchqunda eritish</span>
+      </div>
+      <p class="subtitle mb-8">Ichki og‘riq, charchoq yoki g‘azabni yozing — yozuv oltin uchqunlarga aylanib, havoga singib ketadi.</p>
+      <div id="releaseZone" class="dissolve-text">
+        <textarea id="stoneInput" placeholder="Masalan: Bugun hamma narsa birdan ustimga tushgandek bo‘ldi..."></textarea>
+        <button class="btn-gold mt-8" style="width:100%;" onclick="dissolveStone()">Uchqunga aylantirib qo‘yib yuborish</button>
+      </div>
+      <div id="releaseDoneMsg" style="display:none; padding:12px 0; text-align:center;">
+        <p style="font-family:'Cormorant Garamond',serif; font-size:1.3rem; color:var(--gold);">Endi bu faqat qog‘ozdagi iz edi. Nafas oling.</p>
+        <button class="btn-ghost mt-8" onclick="resetStone()">Yana yozish</button>
+      </div>
+    </div>
+
+    <div class="glass-card">
+      <div class="row-between">
+        <h3 style="font-size:1.35rem;">Kichik minnatdorchilik uchquni</h3>
+        <span class="muted">${state.sparks.length} ta uchqun</span>
+      </div>
+      <p class="subtitle mt-8">Bugun sizga ozgina bo‘lsa-da yoqqan bitta mayda narsa nima bo‘ldi?</p>
+      <div class="row-between mt-8">
+        <input id="sparkInput" type="text" placeholder="Masalan: Issiq choy, sokin daqiqa..." />
+        <button class="btn-gold" style="padding:12px 14px; flex-shrink:0;" onclick="addSpark()">Saqlash</button>
+      </div>
+      ${state.sparks.slice(0, 2).map(s => `
+        <div class="entry-item mt-8" style="margin-bottom:0;">
+          <span style="color:var(--mood-joy);">✦</span>
+          <span style="font-size:0.86rem; margin-left:6px;">${escapeHtml(s.text)}</span>
+          <div class="muted" style="font-size:0.7rem; margin-top:3px;">${escapeHtml(s.date)}</div>
+        </div>
+      `).join("")}
+    </div>
+
+    <div class="glass-card">
+      <div class="row-between">
+        <h3 style="font-size:1.35rem;">Shaxsiy rivojlanish</h3>
+        <span style="color:var(--gold); font-weight:700; font-size:0.95rem;">${doneCount}/${totalCount} = ${pct}%</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" style="width:${pct}%;"></div>
+      </div>
+
+      ${state.tasks.map(t => `
+        <div class="task-item ${t.done ? "done" : ""}" onclick="toggleTask(${t.id})">
+          <div style="display:flex; align-items:center; gap:10px;">
+            <div class="task-check">${t.done ? "✓" : ""}</div>
+            <span style="font-size:0.86rem; ${t.done ? "text-decoration:line-through; color:var(--text-secondary);" : ""}">${escapeHtml(t.title)}</span>
+          </div>
+        </div>
+      `).join("")}
+    </div>
+  `;
+}
+
+function selectMood(moodKey) {
+  state.todayMood = moodKey;
+  playSoftTone(moodKey === "joy" ? 528 : moodKey === "peace" ? 432 : 360, 0.45);
+  saveState();
+  render();
+}
+
+function toggleTask(id) {
+  const item = state.tasks.find(t => t.id === id);
+  if (!item) return;
+  item.done = !item.done;
+  playSoftTone(item.done ? 587 : 392, 0.3);
+  saveState();
+  render();
+}
+
+function toggleQuickBreath() {
+  const circle = document.getElementById("homeBreathCircle");
+  const ripple = document.getElementById("homeRipple");
+  const label = document.getElementById("homeBreathLabel");
+  if (!circle || !label) return;
+
+  if (breathInterval) {
+    clearInterval(breathInterval);
+    breathInterval = null;
+    circle.className = "breath-circle";
+    if (ripple) ripple.classList.remove("active");
+    label.textContent = "Bosing";
+    return;
+  }
+
+  let step = 0;
+  const phases = [
+    { name: "Nafas oling", cls: "inhale", freq: 432 },
+    { name: "Tutib turing", cls: "hold", freq: 480 },
+    { name: "Chiqaring", cls: "exhale", freq: 340 }
+  ];
+
+  const runStep = () => {
+    const p = phases[step % phases.length];
+    circle.className = "breath-circle " + p.cls;
+    if (ripple) ripple.classList.add("active");
+    label.textContent = p.name;
+    playSoftTone(p.freq, 0.8);
+    step++;
+  };
+
+  runStep();
+  breathInterval = setInterval(runStep, 2600);
+}
+
+function dissolveStone() {
+  const input = document.getElementById("stoneInput");
+  const zone = document.getElementById("releaseZone");
+  const doneMsg = document.getElementById("releaseDoneMsg");
+  const card = document.getElementById("releaseStoneCard");
+  if (!input || !input.value.trim()) {
+    if (input) input.focus();
+    return;
+  }
+
+  playSoftTone(528, 0.9);
+  if (card) {
+    for (let i = 0; i < 18; i++) {
+      const sp = document.createElement("div");
+      sp.className = "spark-particle";
+      sp.style.left = (25 + Math.random() * 55) + "%";
+      sp.style.top = (45 + Math.random() * 30) + "%";
+      sp.style.setProperty("--dx", ((Math.random() - 0.5) * 90).toFixed(0) + "px");
+      sp.style.setProperty("--dy", (-25 - Math.random() * 75).toFixed(0) + "px");
+      card.appendChild(sp);
+      setTimeout(() => sp.remove(), 1250);
+    }
+  }
+
+  zone.classList.add("burning");
+  setTimeout(() => {
+    zone.style.display = "none";
+    doneMsg.style.display = "block";
+    input.value = "";
+  }, 1150);
+}
+
+function resetStone() {
+  const zone = document.getElementById("releaseZone");
+  const doneMsg = document.getElementById("releaseDoneMsg");
+  if (!zone || !doneMsg) return;
+  doneMsg.style.display = "none";
+  zone.style.display = "block";
+  zone.classList.remove("burning");
+}
+
+function addSpark() {
+  const input = document.getElementById("sparkInput");
+  if (!input || !input.value.trim()) return;
+  state.sparks.unshift({
+    id: "sp_" + Date.now(),
+    date: "Bugun",
+    text: input.value.trim()
+  });
+  saveState();
+  render();
+}
+
+function getWeatherSummary() {
+  const recent = state.journalEntries.slice(0, 7);
+  if (!recent.length) {
+    return "Hozircha kayfiyat osmoningiz musaffo — ilk qaydingizni yozib ob-havoni boshlang.";
+  }
+  const counts = { joy: 0, peace: 0, sad: 0, anger: 0 };
+  recent.forEach(e => { counts[e.mood] = (counts[e.mood] || 0) + 1; });
+  if (counts.joy >= counts.sad && counts.joy >= counts.anger) {
+    return "Bu hafta osmoningizda quyosh va sokinlik ko‘proq ko‘rindi. Ichki yorug‘ligingizni asrang.";
+  }
+  if (counts.peace >= counts.sad && counts.peace >= counts.anger) {
+    return "Hafta davomida bosiq va muvozanatli shabada esdi. O‘zingizga bergan e’tiboringiz samara bermoqda.";
+  }
+  return "Bu hafta biroz bulutli va shamolli kunlar bo‘ldi. O‘zingizga muloyim bo‘ling — har bulut ortida yorug‘lik bor.";
+}
+
+function renderJournalView() {
+  const days = ["Du", "Se", "Cho", "Pay", "Ju", "Sha", "Ya"];
+  const chartData = days.map((d, idx) => {
+    const entry = state.journalEntries[idx];
+    const moodKey = entry ? entry.mood : (idx % 2 === 0 ? "peace" : "joy");
+    const m = MOODS[moodKey];
+    return { day: d, mood: m, height: m.weight * 22 };
+  });
+
+  return `
+    <div class="glass-card">
+      <h1 class="greeting-title">Kayfiyat kundaligi</h1>
+      <p class="subtitle">Bugungi holatingizni tanlang, fikringizni yozing va «Qalb tahlili»ni oling.</p>
+
+      <div class="mood-grid">
+        ${Object.entries(MOODS).map(([key, m]) => `
+          <button class="mood-btn ${state.todayMood === key ? "selected" : ""}" id="jMood_${key}" onclick="selectMood('${key}')">
+            <span class="mood-swatch" style="background:${m.color};"></span>
+            <span style="font-size:0.86rem; font-weight:600;">${m.label}</span>
+          </button>
+        `).join("")}
+      </div>
+
+      <textarea id="journalText" class="mt-12" placeholder="Bugun nimalarni his qildingiz? Nimadan xursand bo‘ldingiz yoki nimadan qiynaldingiz?"></textarea>
+      <button class="btn-gold mt-8" style="width:100%;" onclick="saveJournalEntry()">Saqlash va tahlil olish</button>
+    </div>
+
+    <div class="glass-card">
+      <div class="brand-badge mb-8">✦ QALB XULOSASI & OB-HAVO</div>
+      <p style="font-size:0.9rem; line-height:1.5; color:var(--text-primary);">${escapeHtml(getWeatherSummary())}</p>
+
+      <div class="chart-bars">
+        ${chartData.map(c => `
+          <div class="bar-col">
+            <div class="bar-fill" style="height:${c.height}px; background:${c.mood.color};"></div>
+            <span class="bar-day">${c.day}</span>
+          </div>
+        `).join("")}
+      </div>
+      <button class="btn-ghost mt-12" style="width:100%;" onclick="discussJournalWithAI()">Haftalik holatni AI bilan muhokama qilish</button>
+    </div>
+
+    <div class="glass-card">
+      <div class="row-between mb-8">
+        <h3 style="font-size:1.35rem;">Qalb maktubi</h3>
+        <button class="btn-ghost" onclick="openLetterModal()">+ Yangi xat</button>
+      </div>
+      <p class="subtitle mb-8">O‘zingizga kelajakda yoki og‘ir kunda ochiladigan iliq xabar qoldiring.</p>
+      ${state.letters.map(l => `
+        <div class="entry-item">
+          <div class="row-between">
+            <span style="font-size:0.78rem; color:var(--gold); font-weight:600;">${escapeHtml(l.trigger)}</span>
+            <span class="muted" style="font-size:0.72rem;">${escapeHtml(l.created)}</span>
+          </div>
+          <p style="font-size:0.88rem; margin-top:6px; line-height:1.45;">${escapeHtml(l.body)}</p>
+        </div>
+      `).join("")}
+    </div>
+
+    <div class="glass-card">
+      <h3 style="font-size:1.35rem; margin-bottom:10px;">Oldingi qaydlar</h3>
+      ${state.journalEntries.map(e => {
+        const m = MOODS[e.mood] || MOODS.peace;
+        return `
+          <div class="entry-item">
+            <div class="row-between">
+              <span style="display:inline-flex; align-items:center; gap:7px; font-weight:600; font-size:0.86rem;">
+                <span style="width:10px; height:10px; border-radius:50%; background:${m.color}; display:inline-block;"></span>
+                ${m.label}
+              </span>
+              <span class="muted" style="font-size:0.74rem;">${escapeHtml(e.date)}</span>
+            </div>
+            <p style="font-size:0.88rem; margin-top:7px; line-height:1.45;">${escapeHtml(e.text)}</p>
+            <div style="margin-top:8px; padding:9px 11px; border-radius:12px; background:rgba(201,169,97,0.09); border-left:2px solid var(--gold); font-size:0.8rem; color:var(--text-secondary);">
+              <strong style="color:var(--gold);">Qalb tahlili:</strong> ${escapeHtml(e.aiNote)}
+            </div>
+          </div>
+        `;
+      }).join("")}
+    </div>
+  `;
+}
+
+function saveJournalEntry() {
+  const input = document.getElementById("journalText");
+  if (!input || !input.value.trim()) {
+    if (input) input.focus();
+    return;
+  }
+  const text = input.value.trim();
+  const mood = state.todayMood || "peace";
+  const aiNote = generateJournalReflection(text, mood);
+
+  state.journalEntries.unshift({
+    id: "j_" + Date.now(),
+    date: "Bugun",
+    dayShort: "Bug",
+    mood,
+    text,
+    aiNote
+  });
+
+  extractMemoryFromText(text);
+  saveState();
+  render();
+}
+
+function generateJournalReflection(text, mood) {
+  const lower = text.toLowerCase();
+  if (lower.includes("charch") || lower.includes("uxla") || lower.includes("ish")) {
+    return "Ko‘p kuch sarflaganingiz sezilyapti. Bugun o‘zingizga ortiqcha talab qo‘ymasdan, biroz nafas rostlash huquqini bering.";
+  }
+  if (lower.includes("xafa") || lower.includes("yolg‘iz") || mood === "sad") {
+    return "G‘amginlik ham his-tuyg‘ularimizning bir qismi. Uni bosib o‘tishga majburlamay, avval o‘zingizni tinglab ko‘ring.";
+  }
+  if (lower.includes("jahl") || lower.includes("asab") || mood === "anger") {
+    return "Ichki taranglik ortida ko‘pincha charchoq yoki chegaraning buzilishi yotadi. Bir daqiqa sekin nafas olish yordam beradi.";
+  }
+  return "Bugungi fikringizni ochiq yozganingiz — o‘zingiz bilan yaqinlashishning muhim qadami.";
+}
+
+function discussJournalWithAI() {
+  const latest = state.journalEntries[0];
+  const prompt = latest
+    ? `Kundaligimdagi so‘nggi qaydim: "${latest.text}". Shu haqda fikr almashsak bo‘ladimi?`
+    : "Bugungi kayfiyatim haqida suhbatlashmoqchiman.";
+  switchTab("ai");
+  setTimeout(() => sendAIMessage(prompt), 120);
+}
+
+function openLetterModal() {
+  const backdrop = document.getElementById("modalBackdrop");
+  const content = document.getElementById("modalContent");
+  content.innerHTML = `
+    <h3 style="font-size:1.45rem; margin-bottom:6px;">Yangi Qalb maktubi</h3>
+    <p class="muted mb-8">Qachon ochilishini tanlang va o‘zingizga iliq so‘z yozing.</p>
+    <select id="letterTrigger" class="mb-8">
+      <option value="Kayfiyatim tushganda ochilsin">Kayfiyatim tushganda ochilsin</option>
+      <option value="1 haftadan keyin ochilsin">1 haftadan keyin ochilsin</option>
+      <option value="Muhim qaror oldidan ochilsin">Muhim qaror oldidan ochilsin</option>
+    </select>
+    <textarea id="letterBody" placeholder="Aziz o‘zim, bilishingni xohlaymanki..."></textarea>
+    <div class="row-between mt-12">
+      <button class="btn-ghost" onclick="closeModal()">Bekor qilish</button>
+      <button class="btn-gold" onclick="saveLetter()">Muhrlash</button>
+    </div>
+  `;
+  backdrop.classList.add("active");
+}
+
+function saveLetter() {
+  const trigger = document.getElementById("letterTrigger").value;
+  const body = document.getElementById("letterBody").value.trim();
+  if (!body) return;
+  state.letters.unshift({
+    id: "l_" + Date.now(),
+    trigger,
+    created: "Bugun",
+    body
+  });
+  saveState();
+  closeModal();
+  render();
+}
+
+function renderAIView() {
+  return `
+    <div class="glass-card">
+      <div class="row-between">
+        <div>
+          <h1 style="font-size:1.65rem;">Qalb AI suhbatdosh</h1>
+          <p class="muted">Suhbat avtomatik saqlanadi</p>
+        </div>
+        <div style="display:flex; gap:6px;">
+          <button class="btn-ghost" onclick="openMemoryModal()">Xotira (${state.aiMemory.length})</button>
+          <button class="btn-ghost" style="color:#EB6F6F;" onclick="clearChatHistory()">Tozalash</button>
+        </div>
+      </div>
+
+      <div class="chat-box mt-12" id="chatBox">
+        ${state.chatHistory.map(msg => {
+          if (msg.isCrisis) {
+            return `
+              <div class="msg-crisis">
+                <div style="font-weight:700; color:#EB6F6F; margin-bottom:6px;">✦ Shoshilinch yordam va xavfsizlik</div>
+                <p>Siz hozir og‘ir holatni boshdan kechirayotgan ko‘rinasiz. Iltimos, yolg‘iz qolmang — yaqin insoningiz yoki ishonchli odam bilan bog‘laning.</p>
+                <p style="margin-top:8px;"><strong>O‘zbekistonda shoshilinch tibbiy yordam: 103</strong></p>
+                <p class="muted" style="margin-top:6px;">Qalb AI tibbiy yoki psixologik tashxis qo‘ymaydi va dori tavsiya etmaydi; bunday vaziyatda mutaxassis yordami muhim.</p>
+              </div>
+            `;
+          }
+          const cls = msg.sender === "user" ? "msg-user" : "msg-ai";
+          let cardHtml = "";
+          if (msg.exercise) {
+            cardHtml = `
+              <div class="exercise-embed-card">
+                <div>
+                  <div style="font-size:0.84rem; font-weight:700; color:var(--gold);">${escapeHtml(msg.exercise.title)}</div>
+                  <div class="muted" style="font-size:0.75rem;">${escapeHtml(msg.exercise.desc)}</div>
+                </div>
+                <button class="btn-gold" style="padding:8px 12px; font-size:0.78rem; flex-shrink:0;" onclick="switchTab('calm')">Boshlash</button>
+              </div>
+            `;
+          }
+          return `<div class="${cls}">${escapeHtml(msg.text)}${cardHtml}</div>`;
+        }).join("")}
+        <div id="typingIndicator" class="msg-ai" style="display:none; color:var(--gold); font-style:italic;">Qalb yozmoqda…</div>
+      </div>
+
+      <div class="quick-chips">
+        <button class="chip-btn" onclick="quickExercisePrompt('Meditatsiya')">Meditatsiya</button>
+        <button class="chip-btn" onclick="quickExercisePrompt('Stressni kamaytirish')">Stressni kamaytirish</button>
+        <button class="chip-btn" onclick="quickExercisePrompt('Nafas mashqi')">Nafas mashqi</button>
+      </div>
+
+      <div class="row-between mt-8">
+        <input id="chatInput" type="text" placeholder="Fikringizni yozing..." onkeydown="if(event.key==='Enter') handleSendChat()" />
+        <button class="btn-gold" style="padding:12px 16px; flex-shrink:0;" onclick="handleSendChat()">Yuborish</button>
+      </div>
+    </div>
+  `;
+}
+
+function quickExercisePrompt(type) {
+  sendAIMessage(`${type} bo‘yicha yordam bering.`);
+}
+
+function handleSendChat() {
+  const input = document.getElementById("chatInput");
+  if (!input || !input.value.trim()) return;
+  const text = input.value.trim();
+  input.value = "";
+  sendAIMessage(text);
+}
+
+function detectCrisisSignal(text) {
+  const t = text.toLowerCase();
+  const signals = [
+    "o‘zimni o‘ldir", "ozimni oldir", "yashagim kelmay", "jonimga qasd",
+    "o‘lishni xohlay", "olishni xohlay", "hayotdan ket", "o‘zimga zarar",
+    "ozimga zarar", "suicid", "suisid", "tamom bo‘lsam", "tamom bolsam"
+  ];
+  return signals.some(s => t.includes(s));
+}
+
+function extractMemoryFromText(text) {
+  const lower = text.toLowerCase();
+  let note = null;
+  if (lower.includes("ish") || lower.includes("loyiha") || lower.includes("ofis")) {
+    note = "Ish jarayonidagi yuklama va muvozanat mavzusi bilan shug‘ullanadi";
+  } else if (lower.includes("oila") || lower.includes("ota") || lower.includes("ona") || lower.includes("munosabat")) {
+    note = "Oila va yaqin munosabatlardagi o‘zaro tushunishga ahamiyat beradi";
+  } else if (lower.includes("uyqu") || lower.includes("charch")) {
+    note = "Dam olish va uyqu sifatini yaxshilashni istaydi";
+  }
+  if (note && !state.aiMemory.includes(note)) {
+    state.aiMemory.unshift(note);
+    if (state.aiMemory.length > 8) state.aiMemory.pop();
+  }
+}
+
+function sendAIMessage(text) {
+  state.chatHistory.push({ id: "u_" + Date.now(), sender: "user", text });
+  extractMemoryFromText(text);
+  saveState();
+  render();
+
+  if (detectCrisisSignal(text)) {
+    state.chatHistory.push({ id: "c_" + Date.now(), sender: "ai", isCrisis: true });
+    saveState();
+    render();
+    return;
+  }
+
+  const typingEl = document.getElementById("typingIndicator");
+  if (typingEl) typingEl.style.display = "block";
+  const box = document.getElementById("chatBox");
+  if (box) box.scrollTop = box.scrollHeight;
+
+  setTimeout(() => {
+    const reply = craftEmpatheticReply(text);
+    state.chatHistory.push({
+      id: "a_" + Date.now(),
+      sender: "ai",
+      text: reply.text,
+      exercise: reply.exercise || null
+    });
+    saveState();
+    render();
+  }, 680);
+}
+
+function craftEmpatheticReply(userText) {
+  const name = state.user.name || "do‘stim";
+  const t = userText.toLowerCase();
+  const lastAi = [...state.chatHistory].reverse().find(m => m.sender === "ai" && m.text);
+  const memHint = state.aiMemory[0] ? ` (${state.aiMemory[0].toLowerCase()})` : "";
+
+  if (t.includes("nafas")) {
+    return {
+      text: `${name}, hozir 4 soniya nafas olib, 7 soniya ushlab turish va 8 soniya sekin chiqarish tanani tez tinchlantiradi. Xohlasangiz, birga boshlaymiz.`,
+      exercise: { title: "4-7-8 Nafas mashqi", desc: "Asab tizimini sokinlashtirish uchun" }
+    };
+  }
+
+  if (t.includes("meditatsiya")) {
+    return {
+      text: `${name}, qisqa meditatsiya fikrlar shovqinini pasaytiradi. Qulay o‘tirib, faqat nafasingiz kirish-chiqishini kuzating.`,
+      exercise: { title: "Sokin meditatsiya", desc: "3–15 daqiqalik ichki dam olish" }
+    };
+  }
+
+  if (t.includes("stress") || t.includes("xavotir") || t.includes("charch") || t.includes("tushkun") || t.includes("qiyn")) {
+    const variants = [
+      `${name}, bu holatda o‘zingizni ayblamang — charchoq va xavotir ko‘pincha haddan tashqari ko‘p yuk ko‘targanimizdan signal beradi. Hozir eng ko‘p nimadan charchayapsiz?`,
+      `${name}, ichingizdagi bosimni ko‘rib turibman. Avval bir zum to‘xtab, yelkangizni tushiring. Bugun sizni eng ko‘p bezovta qilayotgan narsa bitta gapda nima?`
+    ];
+    const chosen = variants.find(v => !lastAi || !lastAi.text.includes(v.slice(0, 28))) || variants[0];
+    return {
+      text: chosen,
+      exercise: { title: "Stressni kamaytirish mashqi", desc: "60 soniyalik yengillik va nafas" }
+    };
+  }
+
+  if (t.includes("munosabat") || t.includes("gaplash") || t.includes("kelishmov") || t.includes("xafa")) {
+    return {
+      text: `${name}, munosabatlarda o‘z his-tuyg‘uni ayblovsiz — «menga shunday tuyulyapti» tarzida ifodalash ko‘pincha eshiklarni ochadi. Bu vaziyatda siz qanday javob kutgan edingiz?`
+    };
+  }
+
+  if (!navigator.onLine) {
+    return {
+      text: `${name}, hozir internet aloqasi vaqtincha uzilgan ko‘rinadi, lekin yozganlaringiz saqlanmoqda. Bir chuqur nafas olib, hozir nima sizga yengillik berishini o‘ylab ko‘ring.`,
+      exercise: { title: "4-7-8 Nafas mashqi", desc: "Offline rejimda ham ishlaydi" }
+    };
+  }
+
+  const generalReplies = [
+    `Eshitayapman, ${name}${memHint}. Buni aytganingiz yaxshi bo‘ldi. Bu holat sizda qachondan beri davom etyapti?`,
+    `Tushunarli, ${name}. Ba’zan o‘z fikrimizni ovoz chiqarib yoki yozib ifodalashning o‘zi yengillik beradi. Agar birgina kichik qadam tanlash kerak bo‘lsa, u nima bo‘lar edi?`,
+    `Rahmat, ${name}, ochiq bo‘lganingiz uchun. Hozir his qilayotgan tuyg‘uingizga bitta so‘z bilan nom bersangiz, qanday so‘z bo‘lardi?`
+  ];
+  const nextReply = generalReplies.find(r => !lastAi || r !== lastAi.text) || generalReplies[0];
+  return { text: nextReply };
+}
+
+function clearChatHistory() {
+  state.chatHistory = [
+    {
+      id: "m_reset_" + Date.now(),
+      sender: "ai",
+      text: `Assalomu alaykum, ${state.user.name}. Yangi suhbatni boshladik — nimadan gaplashamiz?`
+    }
+  ];
+  saveState();
+  render();
+}
+
+function openMemoryModal() {
+  const backdrop = document.getElementById("modalBackdrop");
+  const content = document.getElementById("modalContent");
+  content.innerHTML = `
+    <h3 style="font-size:1.45rem; margin-bottom:6px;">Qalb xotira kartochkalari</h3>
+    <p class="muted mb-8">AI suhbatlarda tabiiy izchillik uchun saqlangan qisqa eslatmalar.</p>
+    ${state.aiMemory.length ? state.aiMemory.map((item, idx) => `
+      <div class="entry-item row-between">
+        <span style="font-size:0.85rem;">${escapeHtml(item)}</span>
+        <button class="btn-ghost" style="padding:5px 9px; font-size:0.75rem;" onclick="removeMemory(${idx})">O‘chirish</button>
+      </div>
+    `).join("") : `<p class="muted">Hozircha xotira kartochkalari bo‘sh.</p>`}
+    <button class="btn-gold mt-12" style="width:100%;" onclick="closeModal()">Yopish</button>
+  `;
+  backdrop.classList.add("active");
+}
+
+function removeMemory(idx) {
+  state.aiMemory.splice(idx, 1);
+  saveState();
+  openMemoryModal();
+}
+
+function renderCalmView() {
+  const goalPct = Math.min(100, Math.round((state.calmStats.todayMinutes / (state.calmStats.dailyGoalMinutes || 5)) * 100));
+
+  return `
+    <div class="glass-card">
+      <h1 class="greeting-title">Ichki xotirjamlik</h1>
+      <p class="subtitle">Nafas, meditatsiya va sokinlik mashqlari. Kun o‘tkazib yuborilsa ham, bugun boshlash uchun yaxshi payt.</p>
+
+      <div class="mt-12">
+        <div class="row-between">
+          <span class="muted">Kunlik maqsad (${state.calmStats.dailyGoalMinutes} daqiqa)</span>
+          <span style="color:var(--gold); font-weight:700; font-size:0.86rem;">${goalPct}%</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" style="width:${goalPct}%;"></div>
+        </div>
+        <div style="display:flex; gap:8px;">
+          ${[3, 5, 10, 15].map(min => `
+            <button class="chip-btn" style="${state.calmStats.dailyGoalMinutes === min ? "border-color:var(--gold); color:var(--gold);" : ""}" onclick="setDailyGoal(${min})">${min} daq</button>
+          `).join("")}
+        </div>
+      </div>
+
+      <div class="breath-orb-wrap" style="padding:22px 0 12px;">
+        <div class="ripple-ring ${breathInterval ? "active" : ""}" id="calmRipple"></div>
+        <div class="breath-circle ${breathInterval ? "inhale" : ""}" id="calmBreathCircle">
+          <span style="font-size:0.9rem; font-weight:700; color:var(--gold);" id="calmPhaseText">Tayyor</span>
+          <span id="calmTimerText" style="font-size:0.8rem; color:var(--text-secondary); margin-top:4px;">00:00</span>
+        </div>
+      </div>
+
+      <div class="row-between mt-8">
+        <button class="btn-gold" style="flex:1;" onclick="startCalmSession('Nafas mashqi')">Nafas mashqi</button>
+        <button class="btn-ghost" style="flex:1;" onclick="startCalmSession('Meditatsiya')">Meditatsiya</button>
+        <button class="btn-ghost" style="flex:1;" onclick="startCalmSession('Stressni kamaytirish')">Stressni kamaytirish</button>
+      </div>
+      <div id="calmFinishBanner" style="display:none; margin-top:12px; padding:12px; border-radius:14px; background:rgba(111,207,151,0.14); border:1px solid rgba(111,207,151,0.5); text-align:center;">
+        <span style="font-family:'Cormorant Garamond',serif; font-size:1.4rem; color:var(--mood-peace); font-weight:700;">Barakalla!</span>
+        <div class="muted" style="font-size:0.8rem;">Mashq muvaffaqiyatli yakunlandi.</div>
+      </div>
+    </div>
+
+    <div class="glass-card" style="background:linear-gradient(145deg, rgba(108,142,245,0.16), rgba(26,20,64,0.75)); border-color:rgba(108,142,245,0.4);">
+      <div class="brand-badge mb-8" style="color:#9BB4FF;">✦ SOKINLIK XONASI</div>
+      <h3 style="font-size:1.45rem; margin-bottom:6px;">Yulduz osmonga tikilish</h3>
+      <p class="subtitle">60 soniya davomida hech narsa yozmang va o‘ylamang — faqat yulduzlar va sokin jumlalarga qarang.</p>
+      <button class="btn-gold mt-12" onclick="openSkyRoom()">60 soniya osmonga tikilish</button>
+    </div>
+
+    <div class="glass-card">
+      <h3 style="font-size:1.35rem; margin-bottom:10px;">Mashqlar statistikasi</h3>
+      <div class="mood-grid">
+        <div class="entry-item" style="margin:0;">
+          <div class="muted" style="font-size:0.74rem;">Jami mashqlar</div>
+          <div style="font-size:1.3rem; font-weight:700; color:var(--gold); margin-top:4px;">${state.calmStats.totalSessions}</div>
+        </div>
+        <div class="entry-item" style="margin:0;">
+          <div class="muted" style="font-size:0.74rem;">Sarflangan vaqt</div>
+          <div style="font-size:1.3rem; font-weight:700; color:var(--mood-peace); margin-top:4px;">${state.calmStats.totalMinutes} daq</div>
+        </div>
+        <div class="entry-item" style="margin:0;">
+          <div class="muted" style="font-size:0.74rem;">Ketma-ket kunlar</div>
+          <div style="font-size:1.3rem; font-weight:700; color:var(--mood-joy); margin-top:4px;">${state.calmStats.streakDays} kun</div>
+        </div>
+        <div class="entry-item" style="margin:0;">
+          <div class="muted" style="font-size:0.74rem;">Ovozli ishora</div>
+          <button class="btn-ghost mt-8" style="padding:6px 10px; font-size:0.76rem;" onclick="toggleCalmSound()">
+            ${state.calmStats.soundEnabled ? "Yoniq (Binaural)" : "O‘chiq"}
+          </button>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function setDailyGoal(min) {
+  state.calmStats.dailyGoalMinutes = min;
+  saveState();
+  render();
+}
+
+function toggleCalmSound() {
+  state.calmStats.soundEnabled = !state.calmStats.soundEnabled;
+  saveState();
+  render();
+}
+
+function startCalmSession(sessionName) {
+  if (breathInterval) {
+    clearInterval(breathInterval);
+    breathInterval = null;
+  }
+  const banner = document.getElementById("calmFinishBanner");
+  if (banner) banner.style.display = "none";
+
+  const circle = document.getElementById("calmBreathCircle");
+  const ripple = document.getElementById("calmRipple");
+  const phaseEl = document.getElementById("calmPhaseText");
+  const timerEl = document.getElementById("calmTimerText");
+  if (!circle || !phaseEl || !timerEl) return;
+
+  let seconds = 15;
+  let tick = 0;
+  const cycle = [
+    { label: "Nafas oling", cls: "inhale", freq: 432 },
+    { label: "Tutib turing", cls: "hold", freq: 480 },
+    { label: "Chiqaring", cls: "exhale", freq: 340 }
+  ];
+
+  const updateClock = () => {
+    const m = String(Math.floor(seconds / 60)).padStart(2, "0");
+    const s = String(seconds % 60).padStart(2, "0");
+    timerEl.textContent = `${m}:${s}`;
+  };
+
+  updateClock();
+  if (ripple) ripple.classList.add("active");
+
+  breathInterval = setInterval(() => {
+    const c = cycle[tick % cycle.length];
+    circle.className = "breath-circle " + c.cls;
+    phaseEl.textContent = c.label;
+    playSoftTone(c.freq, 0.75);
+    tick++;
+    seconds--;
+    updateClock();
+
+    if (seconds < 0) {
+      clearInterval(breathInterval);
+      breathInterval = null;
+      circle.className = "breath-circle";
+      if (ripple) ripple.classList.remove("active");
+      phaseEl.textContent = "Tugadi";
+      state.calmStats.totalSessions += 1;
+      state.calmStats.totalMinutes += 1;
+      state.calmStats.todayMinutes += 1;
+      playSoftTone(528, 1.0);
+      saveState();
+      if (banner) banner.style.display = "block";
+    }
+  }, 1000);
+}
+
+function openSkyRoom() {
+  const overlay = document.getElementById("skyOverlay");
+  const skyStars = document.getElementById("skyStars");
+  const phraseEl = document.getElementById("skyPhrase");
+  const cdEl = document.getElementById("skyCountdown");
+  if (!overlay || !skyStars || !phraseEl) return;
+
+  skyStars.innerHTML = "";
+  for (let i = 0; i < 45; i++) {
+    const st = document.createElement("div");
+    st.className = "star";
+    const sz = (Math.random() * 2.5 + 1).toFixed(1);
+    st.style.width = sz + "px";
+    st.style.height = sz + "px";
+    st.style.left = (Math.random() * 100) + "%";
+    st.style.top = (Math.random() * 100) + "%";
+    st.style.setProperty("--dur", (Math.random() * 4 + 3).toFixed(1) + "s");
+    skyStars.appendChild(st);
+  }
+
+  const phrases = [
+    "Hozir hech narsani hal qilishingiz shart emas.",
+    "Osmon katta, vaqt esa shoshilmayapti.",
+    "Siz o‘zingizga yumshoq munosabatda bo‘lishga haqlisiz.",
+    "Har bir nafas bilan ichingizda ozgina tinchlik uyg‘onadi."
+  ];
+
+  let left = 60;
+  let pIdx = 0;
+  cdEl.textContent = left;
+  phraseEl.textContent = phrases[0];
+  phraseEl.classList.add("visible");
+  overlay.classList.add("active");
+  playSoftTone(396, 1.4);
+
+  skyTimer = setInterval(() => {
+    left--;
+    cdEl.textContent = Math.max(0, left);
+    if (left <= 0) closeSkyRoom();
+  }, 1000);
+
+  skyPhraseTimer = setInterval(() => {
+    phraseEl.classList.remove("visible");
+    setTimeout(() => {
+      pIdx = (pIdx + 1) % phrases.length;
+      phraseEl.textContent = phrases[pIdx];
+      phraseEl.classList.add("visible");
+      playSoftTone(432, 0.9);
+    }, 950);
+  }, 9000);
+}
+
+function closeSkyRoom() {
+  clearInterval(skyTimer);
+  clearInterval(skyPhraseTimer);
+  skyTimer = null;
+  skyPhraseTimer = null;
+  const overlay = document.getElementById("skyOverlay");
+  if (overlay) overlay.classList.remove("active");
+}
+
+function renderProfileView() {
+  const doneCount = state.tasks.filter(t => t.done).length;
+  return `
+    <div class="glass-card">
+      <div class="brand-badge mb-8">✦ SHAXSIY KABINET</div>
+      <h1 class="greeting-title">${escapeHtml(state.user.name)}</h1>
+      <p class="muted">${escapeHtml(state.user.email)}</p>
+
+      <div class="mt-12">
+        <label class="muted">Ismni o‘zgartirish</label>
+        <div class="row-between mt-8">
+          <input id="profileNameEdit" type="text" value="${escapeAttr(state.user.name)}" />
+          <button class="btn-gold" style="padding:11px 14px; flex-shrink:0;" onclick="updateProfileName()">Saqlash</button>
+        </div>
+      </div>
+
+      <div class="mt-12">
+        <label class="muted">Kechki eslatma vaqti</label>
+        <input id="reminderTimeInput" type="time" value="${escapeAttr(state.settings.reminderTime)}" class="mt-8" onchange="updateReminderTime(this.value)" />
+      </div>
+    </div>
+
+    <div class="glass-card">
+      <h3 style="font-size:1.35rem; margin-bottom:10px;">Umumiy natijalar</h3>
+      <p class="subtitle">• Kundalik qaydlar: <strong>${state.journalEntries.length} ta</strong></p>
+      <p class="subtitle mt-8">• Bajarilgan vazifalar: <strong>${doneCount} / ${state.tasks.length}</strong></p>
+      <p class="subtitle mt-8">• Xotirjamlik mashqlari: <strong>${state.calmStats.totalSessions} ta (${state.calmStats.totalMinutes} daq)</strong></p>
+      <p class="subtitle mt-8">• AI suhbat xabarlari: <strong>${state.chatHistory.length} ta</strong></p>
+
+      <div class="row-between mt-12">
+        <button class="btn-ghost" style="flex:1;" onclick="exportUserData()">Ma’lumotlarni yuklash (JSON)</button>
+        <button class="btn-ghost" style="flex:1; color:#EB6F6F; border-color:rgba(235,111,111,0.4);" onclick="resetAllData()">Ma’lumotlarni o‘chirish</button>
+      </div>
+    </div>
+  `;
+}
+
+function updateProfileName() {
+  const el = document.getElementById("profileNameEdit");
+  if (!el || !el.value.trim()) return;
+  state.user.name = el.value.trim();
+  saveState();
+  render();
+}
+
+function updateReminderTime(val) {
+  state.settings.reminderTime = val;
+  saveState();
+}
+
+function exportUserData() {
+  const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "qalb-malumotlar.json";
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+function resetAllData() {
+  localStorage.removeItem(STORAGE_KEY);
+  state = structuredClone(defaultState);
+  saveState();
+  render();
+}
+
+function openCrisisModal() {
+  const backdrop = document.getElementById("modalBackdrop");
+  const content = document.getElementById("modalContent");
+  content.innerHTML = `
+    <div class="brand-badge mb-8" style="color:#EB6F6F;">✦ TEZKOR YORDAM</div>
+    <h3 style="font-size:1.5rem; margin-bottom:8px;">Hozir yolg‘iz emassiz</h3>
+    <p style="font-size:0.9rem; line-height:1.5; color:var(--text-primary);">
+      Agar o‘zingizni yomon his qilsangiz yoki xavf sezayotgan bo‘lsangiz, darhol yaqin insoningiz bilan bog‘laning yoki shoshilinch yordamga murojaat qiling.
+    </p>
+    <div class="entry-item mt-12" style="border-color:rgba(235,111,111,0.5);">
+      <div style="font-weight:700; color:#EB6F6F; font-size:1rem;">Shoshilinch yordam: 103</div>
+      <div class="muted mt-8">O‘zbekiston hududida tezkor tibbiy yordam raqami.</div>
+    </div>
+    <div class="row-between mt-12">
+      <button class="btn-gold" style="flex:1;" onclick="closeModal(); switchTab('calm'); startCalmSession('Nafas mashqi');">60s Nafas mashqi</button>
+      <button class="btn-ghost" onclick="closeModal()">Yopish</button>
+    </div>
+  `;
+  backdrop.classList.add("active");
+}
+
+function closeModal() {
+  document.getElementById("modalBackdrop").classList.remove("active");
+}
+
+function escapeHtml(str) {
+  return String(str || "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function escapeAttr(str) {
+  return escapeHtml(str).replace(/'/g, "&#39;");
+}
+
+window.addEventListener("online", updateNetBadge);
+window.addEventListener("offline", updateNetBadge);
+
+initStars();
+updateNetBadge();
+render();
+</script>
+
+<script>
+// ==========================================
+// QALB — Firebase Auth + Firestore + Real AI Backend Bridge
+// ==========================================
+window.QALB_CONFIG = {
+  firebase: {
+    apiKey: "YOUR_FIREBASE_API_KEY",
+    authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
+    projectId: "YOUR_PROJECT_ID",
+    storageBucket: "YOUR_PROJECT_ID.appspot.com",
+    messagingSenderId: "YOUR_SENDER_ID",
+    appId: "YOUR_APP_ID"
+  },
+  aiBackend: {
+    // Deploy the included `backend/server.js` (Node/Express) or Cloudflare Worker
+    // and set your live HTTPS endpoint URL below:
+    endpointUrl: "https://your-qalb-ai-backend.example.com/api/chat",
+    model: "gemini-2.5-flash",
+    timeoutMs: 12000
+  }
+};
+
+window.QALBCloud = {
+  currentUser: null,
+
+  async init() {
+    const cfg = window.QALB_CONFIG.firebase;
+    if (!cfg || cfg.apiKey === "YOUR_FIREBASE_API_KEY") {
+      console.info("[QALBCloud] Placeholder Firebase config detected. Running in local-first mode until keys are added.");
+      return;
+    }
+    try {
+      const { initializeApp } = await import("https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js");
+      const { getAuth, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut } =
+        await import("https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js");
+      const { getFirestore, doc, setDoc, getDoc } =
+        await import("https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js");
+
+      const app = initializeApp(cfg);
+      this.auth = getAuth(app);
+      this.db = getFirestore(app);
+      this._authFns = { signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut };
+      this._fsFns = { doc, setDoc, getDoc };
+
+      onAuthStateChanged(this.auth, async (user) => {
+        this.currentUser = user;
+        if (user && typeof state !== "undefined") {
+          state.user.email = user.email || state.user.email;
+          state.user.loggedIn = true;
+          await this.pullUserState(user.uid);
+          if (typeof saveState === "function") saveState();
+          if (typeof render === "function") render();
+        }
+      });
+    } catch (err) {
+      console.warn("[QALBCloud] Firebase init fallback:", err.message);
+    }
+  },
+
+  async signIn(email, password) {
+    if (!this.auth || !this._authFns) return { ok: false, localOnly: true };
+    try {
+      const cred = await this._authFns.signInWithEmailAndPassword(this.auth, email, password);
+      this.currentUser = cred.user;
+      await this.pullUserState(cred.user.uid);
+      return { ok: true, user: cred.user };
+    } catch (e) {
+      return { ok: false, error: e.message };
+    }
+  },
+
+  async register(email, password, name) {
+    if (!this.auth || !this._authFns) return { ok: false, localOnly: true };
+    try {
+      const cred = await this._authFns.createUserWithEmailAndPassword(this.auth, email, password);
+      this.currentUser = cred.user;
+      if (typeof state !== "undefined") {
+        state.user.name = name || state.user.name;
+        state.user.email = email;
+        state.user.loggedIn = true;
+      }
+      await this.pushUserState(cred.user.uid);
+      return { ok: true, user: cred.user };
+    } catch (e) {
+      return { ok: false, error: e.message };
+    }
+  },
+
+  async pushUserState(uid) {
+    if (!this.db || !this._fsFns || !uid || typeof state === "undefined") return;
+    try {
+      const ref = this._fsFns.doc(this.db, "qalb_users", uid);
+      await this._fsFns.setDoc(ref, {
+        updatedAt: new Date().toISOString(),
+        profile: state.user,
+        todayMood: state.todayMood,
+        tasks: state.tasks,
+        journalEntries: state.journalEntries,
+        sparks: state.sparks,
+        letters: state.letters,
+        calmStats: state.calmStats,
+        aiMemory: state.aiMemory,
+        chatHistory: state.chatHistory.slice(-40),
+        settings: state.settings
+      }, { merge: true });
+    } catch (e) {
+      console.warn("[QALBCloud] Push failed:", e.message);
+    }
+  },
+
+  async pullUserState(uid) {
+    if (!this.db || !this._fsFns || !uid || typeof state === "undefined") return;
+    try {
+      const ref = this._fsFns.doc(this.db, "qalb_users", uid);
+      const snap = await this._fsFns.getDoc(ref);
+      if (snap.exists()) {
+        const data = snap.data();
+        if (data.profile) state.user = { ...state.user, ...data.profile };
+        if (data.todayMood) state.todayMood = data.todayMood;
+        if (Array.isArray(data.tasks)) state.tasks = data.tasks;
+        if (Array.isArray(data.journalEntries)) state.journalEntries = data.journalEntries;
+        if (Array.isArray(data.sparks)) state.sparks = data.sparks;
+        if (Array.isArray(data.letters)) state.letters = data.letters;
+        if (data.calmStats) state.calmStats = { ...state.calmStats, ...data.calmStats };
+        if (Array.isArray(data.aiMemory)) state.aiMemory = data.aiMemory;
+        if (Array.isArray(data.chatHistory) && data.chatHistory.length) state.chatHistory = data.chatHistory;
+        if (data.settings) state.settings = { ...state.settings, ...data.settings };
+      }
+    } catch (e) {
+      console.warn("[QALBCloud] Pull failed:", e.message);
+    }
+  },
+
+  async askRealAI(userMessage, contextPayload = {}) {
+    const { endpointUrl, timeoutMs } = window.QALB_CONFIG.aiBackend;
+    if (!endpointUrl || endpointUrl.includes("your-qalb-ai-backend.example.com")) {
+      return null;
+    }
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), timeoutMs || 12000);
+    try {
+      const resp = await fetch(endpointUrl, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        signal: controller.signal,
+        body: JSON.stringify({
+          message: userMessage,
+          userName: contextPayload.userName || "Do‘stim",
+          mood: contextPayload.mood || "peace",
+          memory: contextPayload.memory || [],
+          recentHistory: (contextPayload.recentHistory || []).slice(-8)
+        })
+      });
+      clearTimeout(timer);
+      if (!resp.ok) throw new Error("Backend HTTP " + resp.status);
+      const json = await resp.json();
+      return json.reply ? { text: json.reply, exercise: json.exercise || null } : null;
+    } catch (err) {
+      clearTimeout(timer);
+      console.warn("[QALBCloud] Real AI fallback to local empathetic engine:", err.message);
+      return null;
+    }
+  }
+};
+
+// Wrap saveState to also sync to Firestore when signed in
+if (typeof saveState === "function") {
+  const _origSaveState = saveState;
+  saveState = function() {
+    _origSaveState();
+    if (window.QALBCloud && window.QALBCloud.currentUser) {
+      window.QALBCloud.pushUserState(window.QALBCloud.currentUser.uid);
+    }
+  };
+}
+
+// Enhance sendAIMessage with real AI backend + automatic graceful fallback
+if (typeof sendAIMessage === "function" && typeof craftEmpatheticReply === "function" && typeof detectCrisisSignal === "function") {
+  sendAIMessage = async function(text) {
+    state.chatHistory.push({ id: "u_" + Date.now(), sender: "user", text });
+    if (typeof extractMemoryFromText === "function") extractMemoryFromText(text);
+    saveState();
+    render();
+
+    if (detectCrisisSignal(text)) {
+      state.chatHistory.push({ id: "c_" + Date.now(), sender: "ai", isCrisis: true });
+      saveState();
+      render();
+      return;
+    }
+
+    const typingEl = document.getElementById("typingIndicator");
+    if (typingEl) typingEl.style.display = "block";
+    const box = document.getElementById("chatBox");
+    if (box) box.scrollTop = box.scrollHeight;
+
+    const liveReply = await window.QALBCloud.askRealAI(text, {
+      userName: state.user.name,
+      mood: state.todayMood,
+      memory: state.aiMemory,
+      recentHistory: state.chatHistory
+    });
+
+    const finalReply = liveReply || craftEmpatheticReply(text);
+    state.chatHistory.push({
+      id: "a_" + Date.now(),
+      sender: "ai",
+      text: finalReply.text,
+      exercise: finalReply.exercise || null
+    });
+    saveState();
+    render();
+  };
+}
+
+window.QALBCloud.init();
+</script>
+
+</body>
+</html>
